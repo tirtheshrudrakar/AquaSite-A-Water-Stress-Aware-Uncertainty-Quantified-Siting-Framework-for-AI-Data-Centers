@@ -1,0 +1,220 @@
+/* TerraFlow Auth — same theme tokens as TerraFlow_website.html.
+   --ink #12312e · --muted #70827c · --green #087f65 · --line #e1ebe6 · --bg #f3f7f5
+   Sidebar green #102d2b. Font: Inter, system-ui. No content or theme changes
+   to the main page; these styles belong only to /login and /register. */
+
+:root{
+  --ink:#12312e; --muted:#70827c; --green:#087f65; --green-deep:#0a6b55;
+  --green-soft:#65c69d; --green-pale:#edf7f0; --line:#e1ebe6; --bg:#f3f7f5;
+  --side:#102d2b; --amber:#d28a28; --red:#b3402e;
+  --shadow:0 24px 60px rgba(9,32,28,.45), 0 4px 16px rgba(9,32,28,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh; font:14px Inter,system-ui,"Segoe UI",sans-serif;
+  color:var(--ink); background:var(--side); overflow-x:hidden;
+  display:flex; align-items:center; justify-content:center; padding:28px 16px;
+}
+/* ---------- animated backdrop ---------- */
+#drops{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
+.blob{position:fixed; border-radius:50%; filter:blur(70px); opacity:.5; z-index:0; pointer-events:none}
+.blob.b1{width:480px;height:480px;left:-120px;top:-140px;background:radial-gradient(circle,#1d8f6f,transparent 70%);animation:drift1 26s ease-in-out infinite alternate}
+.blob.b2{width:420px;height:420px;right:-100px;bottom:-160px;background:radial-gradient(circle,#2a7d9e,transparent 70%);animation:drift2 32s ease-in-out infinite alternate}
+.blob.b3{width:300px;height:300px;right:12%;top:-80px;background:radial-gradient(circle,#65c69d,transparent 70%);opacity:.35;animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-60px,-45px) scale(.95)}}
+.rings{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(circle at 50% 50%, transparent 0, transparent 118px, rgba(101,198,157,.14) 119px, transparent 120px);
+  background-size:340px 340px; animation:rings 40s linear infinite}
+@keyframes rings{from{background-position:0 0}to{background-position:340px 170px}}
+
+/* ---------- card ---------- */
+.stage{position:relative; z-index:2; width:min(430px,100%); perspective:1200px}
+.card{
+  background:rgba(255,255,255,.94); backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.65); border-radius:20px;
+  box-shadow:var(--shadow); padding:30px 30px 24px;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transform-style:preserve-3d; transition:transform .18s ease-out, box-shadow .3s;
+  animation:cardIn .7s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes cardIn{from{opacity:0; transform:translateY(26px) scale(.97)}to{opacity:1; transform:translateY(0) scale(1)}}
+.card.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+.toprow{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+.brand{font-size:23px; font-weight:800; line-height:1.05; letter-spacing:-.3px}
+.brand small{display:block; color:var(--green); font-size:9px; letter-spacing:2.4px; font-weight:800; margin-top:4px}
+.brand a{color:inherit; text-decoration:none}
+.eyebrow{color:var(--green); font-size:10px; letter-spacing:1.6px; font-weight:800; text-transform:uppercase; margin:20px 0 4px}
+h1{font-size:25px; margin:4px 0 4px; letter-spacing:-.4px}
+.sub{color:var(--muted); font-size:12.5px; line-height:1.6; margin:0 0 4px}
+
+/* droplet gauge — fills as fields become valid */
+.gauge{width:64px; height:78px; flex:none; margin-top:2px}
+.gauge svg{width:100%; height:100%; display:block; overflow:visible}
+.gauge .drop-level{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.gauge .wave{animation:waveSlide 3.2s linear infinite}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-100px)}}
+.gauge .pct{font-size:10px; font-weight:800; fill:var(--green); text-anchor:middle}
+
+/* mode tabs with sliding glider */
+.tabs{position:relative; display:grid; grid-template-columns:1fr 1fr; background:#eef5f0;
+  border:1px solid var(--line); border-radius:11px; padding:4px; margin:20px 0 6px}
+.tabs .glider{position:absolute; top:4px; bottom:4px; width:calc(50% - 4px); border-radius:8px;
+  background:var(--green); box-shadow:0 3px 10px rgba(8,127,101,.4);
+  transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.tabs.login .glider{transform:translateX(0)}
+.tabs.register .glider{transform:translateX(100%)}
+.tabs a{position:relative; z-index:1; text-align:center; padding:9px 0; font-size:12.5px; font-weight:700;
+  color:var(--muted); text-decoration:none; border-radius:8px; transition:color .3s}
+.tabs a.on{color:#fff}
+.tabs a:not(.on):hover{color:var(--ink)}
+
+/* fields — floating labels */
+form{margin-top:10px}
+.field{position:relative; margin:16px 0}
+.field .fic{position:absolute; left:13px; top:50%; transform:translateY(-50%); width:17px; height:17px;
+  color:#9dbbb1; pointer-events:none; transition:color .25s}
+.field .fic svg{width:100%; height:100%; display:block}
+.field input{
+  width:100%; padding:15px 42px 6px 38px; height:56px;
+  border:1.5px solid var(--line); border-radius:11px; background:#fbfdfc;
+  font:inherit; font-size:14px; color:var(--ink); outline:none;
+  transition:border-color .25s, box-shadow .25s, background .25s;
+}
+.field input::placeholder{color:transparent}
+.field label{
+  position:absolute; left:38px; top:50%; transform:translateY(-50%);
+  color:var(--muted); font-size:13.5px; pointer-events:none;
+  transition:all .22s cubic-bezier(.22,1,.36,1);
+}
+.field input:focus{border-color:var(--green); background:#fff; box-shadow:0 0 0 4px rgba(8,127,101,.14)}
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label{top:15px; font-size:10.5px; font-weight:700; color:var(--green); letter-spacing:.4px}
+.field input:focus ~ .fic{color:var(--green)}
+.field input.valid{border-color:#3aa981}
+.field input.invalid{border-color:var(--red); box-shadow:0 0 0 4px rgba(179,64,46,.09)}
+.field .msg{position:absolute; right:12px; top:50%; transform:translateY(-50%);
+  font-size:11px; color:var(--red); display:none}
+.field .msg.show{display:block}
+.eye{position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent;
+  width:32px; height:32px; border-radius:8px; cursor:pointer; color:#9dbbb1; padding:6px}
+.eye:hover{color:var(--green); background:var(--green-pale)}
+.eye svg{width:100%; height:100%; display:block}
+.field.has-eye input{padding-right:46px}
+.field.has-eye .msg{right:44px}
+
+/* password strength */
+.strength{display:flex; align-items:center; gap:8px; margin:-6px 0 2px}
+.strength .segs{display:flex; gap:4px; flex:1}
+.strength .seg{height:6px; flex:1; border-radius:4px; background:#e4ede8; overflow:hidden; position:relative}
+.strength .seg i{position:absolute; inset:0; transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.22,1,.36,1); background:var(--green)}
+.strength .seg.lit i{transform:scaleX(1)}
+.strength .lbl{font-size:11px; font-weight:700; color:var(--muted); min-width:74px; text-align:right}
+
+/* row: remember / forgot */
+.rowline{display:flex; align-items:center; justify-content:space-between; margin:16px 0 4px; font-size:12px}
+.switch{display:inline-flex; align-items:center; gap:8px; cursor:pointer; color:var(--muted); user-select:none}
+.switch input{position:absolute; opacity:0; width:0; height:0}
+.switch .track{width:38px; height:21px; border-radius:20px; background:#d5e2db; position:relative; transition:background .3s; flex:none}
+.switch .track::after{content:""; position:absolute; width:15px; height:15px; border-radius:50%; background:#fff;
+  top:3px; left:3px; box-shadow:0 1px 4px rgba(0,0,0,.25); transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.switch input:checked + .track{background:var(--green)}
+.switch input:checked + .track::after{transform:translateX(17px)}
+.switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(8,127,101,.3)}
+.link{color:var(--green); font-weight:700; text-decoration:none; background:none; border:0; cursor:pointer; font-size:12px; padding:0}
+.link:hover{text-decoration:underline}
+
+/* terms checkbox */
+.terms{display:flex; gap:9px; align-items:flex-start; margin:14px 0 2px; font-size:12px; color:var(--muted); line-height:1.55; cursor:pointer}
+.terms input{accent-color:var(--green); width:16px; height:16px; margin-top:1px; flex:none; cursor:pointer}
+
+/* submit button — ripple + morph */
+.btn-auth{
+  position:relative; overflow:hidden; width:100%; margin-top:16px;
+  border:0; border-radius:12px; padding:15px; cursor:pointer;
+  background:linear-gradient(135deg,#0a9a77,var(--green) 55%,#066a52);
+  background-size:160% 160%; color:#fff; font:inherit; font-size:14.5px; font-weight:800; letter-spacing:.3px;
+  box-shadow:0 10px 24px rgba(8,127,101,.35);
+  transition:transform .18s, box-shadow .25s, background-position .5s, filter .25s;
+  animation:btnSheen 5s ease-in-out infinite;
+}
+@keyframes btnSheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn-auth:hover:not(:disabled){transform:translateY(-2px); box-shadow:0 14px 30px rgba(8,127,101,.42)}
+.btn-auth:active:not(:disabled){transform:translateY(0) scale(.985)}
+.btn-auth:disabled{cursor:wait; filter:saturate(.75) brightness(.96)}
+.btn-auth .ripple{position:absolute; border-radius:50%; background:rgba(255,255,255,.45);
+  transform:scale(0); animation:ripple .65s ease-out forwards; pointer-events:none}
+@keyframes ripple{to{transform:scale(1); opacity:0}}
+.btn-auth .spin{width:17px; height:17px; border:2.5px solid rgba(255,255,255,.35); border-top-color:#fff;
+  border-radius:50%; display:inline-block; vertical-align:-3px; margin-right:8px; animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-auth .check{width:19px; height:19px; vertical-align:-4px; margin-right:6px}
+.btn-auth .check path{stroke:#fff; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:26; stroke-dashoffset:26; animation:draw .5s ease forwards .05s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btn-auth .lbl{transition:opacity .2s}
+
+/* inline error + success panel */
+.form-error{display:none; margin-top:12px; padding:11px 13px; border-radius:10px; font-size:12.5px; line-height:1.5;
+  background:#fdf1ef; border:1px solid #f3d2cc; color:#8a2f22}
+.form-error.show{display:block; animation:errIn .3s ease}
+@keyframes errIn{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:translateY(0)}}
+.done{display:none; margin-top:14px; padding:14px; border-radius:12px; text-align:center;
+  background:var(--green-pale); border:1px solid #cfe8d8}
+.done.show{display:block; animation:errIn .35s ease}
+.done b{display:block; font-size:14px; margin-bottom:3px}
+.done p{margin:0 0 10px; font-size:12px; color:var(--muted)}
+.done .btn{border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px;
+  padding:9px 14px; cursor:pointer; font-weight:700; font-size:12px; text-decoration:none; display:inline-block}
+.done .btn.primary{background:var(--green); border-color:var(--green); color:#fff}
+
+/* divider + google */
+.divider{display:flex; align-items:center; gap:12px; margin:20px 0 14px; color:var(--muted); font-size:11px; letter-spacing:.6px}
+.divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--line)}
+.g-btn{width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+  border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:12px; cursor:pointer;
+  font:inherit; font-size:13.5px; font-weight:700; color:var(--ink); transition:border-color .25s, box-shadow .25s, transform .18s}
+.g-btn:hover{border-color:#9dc4ae; box-shadow:0 6px 18px rgba(18,49,46,.1); transform:translateY(-1px)}
+.g-btn svg{width:18px; height:18px; flex:none}
+.switch-link{text-align:center; margin-top:18px; font-size:12.5px; color:var(--muted)}
+.switch-link a{color:var(--green); font-weight:800; text-decoration:none}
+.switch-link a:hover{text-decoration:underline}
+
+/* session banner */
+.banner{display:none; margin-bottom:14px; padding:12px 14px; border-radius:11px; font-size:12.5px; line-height:1.5;
+  background:#eef7f0; border:1px solid #cfe8d8}
+.banner.show{display:block; animation:errIn .3s ease}
+.banner b{color:var(--green-deep)}
+.banner .acts{margin-top:9px; display:flex; gap:8px}
+.banner .btn{border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px;
+  padding:8px 12px; cursor:pointer; font-weight:700; font-size:12px; text-decoration:none}
+.banner .btn.primary{background:var(--green); border-color:var(--green); color:#fff}
+
+.foot{position:relative; z-index:2; text-align:center; color:rgba(233,245,239,.75); font-size:10.5px;
+  letter-spacing:1.4px; margin-top:20px; line-height:1.9}
+.foot a{color:#bfe3d2; text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.back{position:fixed; left:18px; top:16px; z-index:3; color:#cfe8d8; text-decoration:none; font-size:12px;
+  font-weight:700; padding:9px 13px; border-radius:9px; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16); transition:background .25s}
+.back:hover{background:rgba(255,255,255,.16); color:#fff}
+
+/* toast — same look as the main page */
+.toast{position:fixed; right:18px; bottom:18px; z-index:50; background:#173c34; color:#fff;
+  padding:12px 16px; border-radius:9px; opacity:0; transform:translateY(8px); pointer-events:none;
+  transition:opacity .25s, transform .25s; font-size:13px; max-width:min(360px,calc(100vw - 36px)); box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.show{opacity:1; transform:translateY(0)}
+
+@media(max-width:520px){
+  body{padding:18px 12px}
+  .card{padding:24px 20px 20px}
+  h1{font-size:22px}
+  .back{position:static; display:inline-block; margin-bottom:14px}
+  .gauge{width:54px; height:66px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+}

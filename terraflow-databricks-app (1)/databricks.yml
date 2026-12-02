@@ -1,0 +1,16 @@
+# Optional Databricks Asset Bundle for the TerraFlow app.
+# Edit `host:` to your workspace URL before `databricks bundle deploy`.
+bundle:
+  name: terraflow
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<your-workspace>.cloud.databricks.com
+
+resources:
+  apps:
+    terraflow-app:
+      source_code_path: /Workspace/Users/<your-username>/terraflow-databricks-app
