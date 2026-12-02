@@ -3,8 +3,3 @@ command:
   - npm
   - run
   - start
-  - --
-  - -H
-  - 0.0.0.0
-  - -p
-  - DATABRICKS_APP_PORT
