@@ -68,7 +68,7 @@ export default function Home() {
               AI facilities consume water directly through evaporative cooling and
               indirectly through the power plants that energize them—yet water is
               often the last factor weighed in siting decisions.{" "}
-              <span className="font-medium text-foreground">AquaSite</span> is an
+              <span className="font-medium text-foreground">TerraFlow</span> is an
               open, reproducible, uncertainty-quantified framework that scores
               candidate locations and simulates cumulative basin-level impact
               across planned data center pipelines.
